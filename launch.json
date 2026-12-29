@@ -1,0 +1,10 @@
+{
+  "kind": "evm_contracts",
+  "contracts": [
+    {
+      "contract": "SealRegistry",
+      "constructorArgs": []
+    }
+  ],
+  "notes": "SealRegistry (src/SealRegistry.sol) is the only application contract of this contracts-only launch on Ethereum mainnet. It has no constructor, so constructorArgs is empty; it has no owner, admin, pause, upgrade, fee, token or external dependency, so $owner and contract references are not used and neither the factory nor the launch wallet gains any privilege. Anyone may call seal(inputHash, outputHash, label) with zero ETH: the creator is msg.sender, the fingerprint is keccak256(abi.encode(bytes32(\"SEAL_V1\"), inputHash, outputHash, creator)), ids start at 1 and increase by 1, sealIdByHash keeps the first id for a hash, and Sealed is emitted on every seal. Labels are optional, valid UTF-8, at most 80 Unicode code points. Stored seals are append-only: the single write method only adds records. Reads (sealCount, getSeal, sealIdByHash, computeHash) are public views; getSeal returns a zero creator for an unknown id. No $SEAL is needed to seal, read or verify. After launch the confirmed registry address is handed to the website operator; no initialization call is needed."
+}
